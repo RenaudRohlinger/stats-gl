@@ -477,6 +477,12 @@ export class StatsCore {
   }
 
   protected processWebGPUTimestamps(): void {
+    // info.*.timestamp only changes, and the queries are only freed, once they are resolved
+    if (this.renderer.backend.trackTimestamp) {
+      this.renderer.resolveTimestampsAsync?.('render');
+      this.renderer.resolveTimestampsAsync?.('compute');
+    }
+
     this.totalGpuDuration = this.info!.render.timestamp;
     this.totalGpuDurationCompute = this.info!.compute.timestamp;
   }
